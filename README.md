@@ -12,6 +12,32 @@ This written history starts with the entry below. Earlier versions remain availa
 
 
 
+
+
+### 2026-11-29 14:50:21+02:00 — Run NF ToN SMOTENC before categorical encoding
+
+Affected notebook is `Notebooks/Fork of NF-Preprocessing (NF_TON_IOT).ipynb`.
+
+Other changed file is `README.md`.
+
+Section 7 pairs the prepared numeric, PCA, and flag features with the original categorical fields saved in `train_categories.parquet`. SMOTENC runs before the final one-hot and binary encoding. Apply the existing fitted encoders only to synthetic rows, append the results to the original prepared training matrix, and run the existing Tomek stage. The final Parquet schema, split, and class targets stay the same. Preserve memory-aware batching and the class-specific vocabulary fallback.
+
+Validated notebook syntax and ran synthetic preprocessing, Section 7 with missing categorical inputs, checkpoint resume, and the three-method comparison. Checked the categorical input to SMOTENC, the original rows, target counts, and the final Parquet types. Full Kaggle execution and peak RAM were not measured.
+
+Run preprocessing export once with this notebook to save the original categorical fields. The before-encoding checkpoint has its own filename. The optional three-method comparison still reads the fully prepared files for its existing benchmark.
+
+### 2026-11-29 13:15:21+02:00 — Reduce the dense SMOTENC reference for large NF ToN classes
+
+Affected notebook is `Notebooks/Fork of NF-Preprocessing (NF_TON_IOT).ipynb`.
+
+Other changed file is `README.md`.
+
+When the full category vocabulary exceeds the estimated workspace budget even for one synthetic row, use built-in SMOTENC with every original row from the target attack and one original row from a different class for input validation. The built-in sampler searches within the target class. Fit the smaller category vocabulary on this reference, keep the requested class totals, and append only synthetic rows to the original training set. If the estimate still blocks a class, test for zero median continuous-feature spread before reserving a second dense reference copy.
+
+Validated the notebook and ran synthetic preprocessing, checkpoint resume, and the three-method comparison. Synthetic tests covered single-fit equivalence to stock SMOTENC, normal batching, a class-specific fallback for a full-vocabulary budget failure, preserved original rows and categorical values, and a low-memory guard for a zero-spread class. The actual Kaggle inputs and peak RAM were not measured.
+
+Rerun the shared SMOTENC tools and Section 7 on the existing prepared data. The fallback prints the class-specific width and batch limit. Batch seeds and the reduced vocabulary can change the generated samples. If the reduced reference still does not fit, use more available RAM or a smaller training sample.
+
 ### 2026-11-22 13:30:06+02:00 — Limit the built-in SMOTENC workspace in NF_TON_IOT
 
 Affected notebook is `Notebooks/Fork of NF-Preprocessing (NF_TON_IOT).ipynb`.
