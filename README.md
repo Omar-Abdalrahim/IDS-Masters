@@ -14,6 +14,17 @@ This written history starts with the entry below. Earlier versions remain availa
 
 
 
+
+### 2026-11-30 09:46:46+02:00 — Revert the NF ToN class-specific SMOTENC fallback
+
+Affected notebook is `Notebooks/Fork of NF-Preprocessing (NF_TON_IOT).ipynb`.
+
+Other changed file is `README.md`.
+
+Restore SMOTENC batching with the full category vocabulary. Section 7 still samples before one-hot and binary encoding. Missing categories are counted in the RAM estimate.
+
+Synthetic tests passed for single-fit sampling, batching, the RAM guard, before-encoding sampling with missing categories, and checkpoint resume. Full Kaggle execution was not measured. The guard can still stop if the full vocabulary exceeds the budget for a one-row batch.
+
 ### 2026-11-29 14:50:21+02:00 — Run NF ToN SMOTENC before categorical encoding
 
 Affected notebook is `Notebooks/Fork of NF-Preprocessing (NF_TON_IOT).ipynb`.
