@@ -15,6 +15,16 @@ This written history starts with the entry below. Earlier versions remain availa
 
 
 
+### 2026-12-02 22:20:25+02:00 — Fix GPU preprocessor saving and consolidate NF ToN imports
+
+Affected notebook is `Notebooks/Fork of NF-Preprocessing (NF_TON_IOT).ipynb`.
+
+Other changed file is `README.md`.
+
+Pin Joblib to 1.5.3 in the first cell so the Kaggle cuML estimator can import the bundled cloudpickle module when saving `preprocessor.joblib`. Keep GPU initialization ahead of scikit-learn, move shared imports into the first imports cell, and clear the saved outputs from the previous run. Kaggle metadata and data sources are preserved.
+
+Validated notebook schema and cell syntax, the bundled cloudpickle import, dependency resolution, and GPU startup branches with mocked CUDA availability. A synthetic CPU run fitted, saved, and reloaded the preprocessor and wrote the train, validation, and test Parquet files. A live Kaggle GPU run remains unverified. Restart the Kaggle kernel and rerun from the first cell.
+
 ### 2026-11-30 09:46:46+02:00 — Revert the NF ToN class-specific SMOTENC fallback
 
 Affected notebook is `Notebooks/Fork of NF-Preprocessing (NF_TON_IOT).ipynb`.
