@@ -15,6 +15,16 @@ This written history starts with the entry below. Earlier versions remain availa
 
 
 
+### 2026-12-12 00:31:45+02:00 — Move final NF ToN categorical encoding after SMOTENC
+
+Affected notebook is `Notebooks/Fork of NF-Preprocessing (NF_TON_IOT).ipynb`.
+
+Other changed file is `README.md`.
+
+Fit numeric preprocessing and identifier PCA first. Pass the original categorical fields, including raw ports, TCP flag masks and packed ICMP values, into SMOTENC. After sampling, fit the final encoders on original training rows and use them on the original and synthetic rows before Tomek Links. Evaluation splits use the same fitted encoders and bypass sampling. Save the pre-encoding training input and a checkpoint of the generated rows at the new boundary.
+
+Validated notebook syntax and Kaggle metadata. Synthetic CPU runs verified raw sampling inputs, final feature values and order against the previous preprocessor on original rows, Parquet schemas, the held-out split, Tomek Links, checkpoint resume, and the path with balancing disabled. The full Kaggle GPU dataset was not run. Run from the original dataset once to produce the new pre-encoding file and checkpoint.
+
 ### 2026-12-02 22:20:25+02:00 — Fix GPU preprocessor saving and consolidate NF ToN imports
 
 Affected notebook is `Notebooks/Fork of NF-Preprocessing (NF_TON_IOT).ipynb`.
