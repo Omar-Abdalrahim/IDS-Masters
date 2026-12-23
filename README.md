@@ -15,6 +15,18 @@ This written history starts with the entry below. Earlier versions remain availa
 
 
 
+### 2026-12-23 16:51:43+02:00 — Proportional 200,000-row NF ToN sample with minority retention
+
+Affected notebook is `Notebooks/Fork of NF-Preprocessing (NF_TON_IOT).ipynb`.
+
+Other changed file is `README.md`.
+
+Replace the initial per-Attack cap with proportional stratified random downsampling before cleaning and splitting. Configure `TOTAL_SAMPLES = 200_000` and `MINORITY_THRESHOLD = 50_000`. Retain every minority-class row and allocate the remaining budget by the original proportions of the other classes, distributing rounding leftovers by largest fractional remainder. Sample positions without replacement with the existing seed to avoid materializing full-width class groups. Preserve the existing class comparison and optional within-class distribution diagnostics. Update the SMOTENC checkpoint settings, memory-error guidance and exported sampling metadata to reference the new parameters. Keep Kaggle settings and all subsequent preprocessing and balancing behavior unchanged; remove the stale saved result of the old sampling cell.
+
+Validated code-cell syntax and unchanged notebook metadata. Allocation using the recorded NF-ToN-IoT-v2 class counts totals exactly 200,000, including all 16,809 Backdoor, 7,723 mitm and 3,425 ransomware rows. A synthetic CPU test using 352,000 source rows verified the exact 200,000-row sample, preservation of all minority rows and original values, unique selected positions, reproducibility with the seed, and the disabled-diagnostics/release path. Full Kaggle execution and actual peak RAM were not measured.
+
+Rerun from Load and inspect with the new configuration and `RESUME_OUTPUT_DIR = None` to create fresh outputs and a compatible checkpoint. Sampling occurs before deduplication, so the cleaned set may be smaller than 200,000. Validation/test reflect the sampled rather than original class mix.
+
 ### 2026-12-12 00:31:45+02:00 — Move final NF ToN categorical encoding after SMOTENC
 
 Affected notebook is `Notebooks/Fork of NF-Preprocessing (NF_TON_IOT).ipynb`.
