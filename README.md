@@ -15,6 +15,18 @@ This written history starts with the entry below. Earlier versions remain availa
 
 
 
+### 2026-12-23 17:06:41+02:00 — Restore full NF ToN encoding before SMOTENC
+
+Affected notebook is `Notebooks/Fork of NF-Preprocessing (NF_TON_IOT).ipynb`.
+
+Other changed file is `README.md`.
+
+Keep the 200,000-row proportional early sampling and the 50,000-row minority threshold unchanged. Move fitting of the final categorical encoders back into the training-only preprocessing section, before transforming and exporting the train, validation, test and optional held-out splits. Restore the historical encoded-data SMOTENC workflow: temporarily represent each one-hot field and binary-encoded port as a logical category, keep the flag indicators and raw binary fields categorical, sample the prepared training data, restore and audit valid encoded patterns, then run Tomek Links. Remove the raw-category pre-encoding export and use a separate encoded-data checkpoint. Update the notebook and generated output README descriptions. Preserve the existing training-only fitting, precise Parquet schema, optional imbalance switch, comparisons, plots and Kaggle metadata.
+
+Validated notebook code-cell syntax and cell ordering, confirmed that the early sampling cells and Kaggle metadata are unchanged, and ran synthetic encoded-data tests for categorical grouping and restoration, original row preservation, checkpoint save/resume, Parquet schema round-trip, and the no-top-up and disabled paths. The SMOTENC generation in the synthetic test used a deterministic mock because imbalanced-learn is not installed in the local test environment; actual SMOTENC, Tomek Links, full raw-data preprocessing and Kaggle execution were not run.
+
+Start a fresh preprocessing run with `RESUME_OUTPUT_DIR = None` to apply the new arrangement; enable `HANDEL_IMBALANCE` only if balancing is needed. The former raw-category checkpoint is incompatible with the encoded-data workflow and is not reused. The 200,000-row limit still applies before duplicate removal.
+
 ### 2026-12-23 16:51:43+02:00 — Proportional 200,000-row NF ToN sample with minority retention
 
 Affected notebook is `Notebooks/Fork of NF-Preprocessing (NF_TON_IOT).ipynb`.
